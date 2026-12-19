@@ -11,6 +11,33 @@
 try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
 </head>
 <body>
+<noscript><div class="browser-old"><h2>JavaScript is switched off</h2><p>The dashboard runs entirely in your browser and needs JavaScript. Turn it on for this page (in Brave, the Shields icon; in Safari, Settings → Security) and reload.</p></div></noscript>
+<script>/* Syntax probe: an old browser fails to parse this line and leaves the flag unset. */
+window.__ccSyntaxOk = (function () { var a = { b: { c: 1 } }; return a?.b?.c ?? 0; })() === 1;</script>
+<script>
+/* Browser check, in old-style JavaScript so that it runs everywhere: if something
+ * the dashboard needs is missing, say so plainly instead of half-working. */
+(function () {
+  var need = [];
+  function has(test) { try { return !!test(); } catch (e) { return false; } }
+  if (!window.__ccSyntaxOk) need.push('modern JavaScript');
+  if (!has(function () { return window.HTMLDialogElement && HTMLDialogElement.prototype.showModal; })) need.push('pop-up dialogs');
+  if (!has(function () { return window.File && window.Blob && Blob.prototype.arrayBuffer && window.URL && URL.createObjectURL && window.TextDecoder; })) need.push('reading files from your computer');
+  if (!has(function () { return Object.fromEntries && Array.prototype.flat && window.Promise && window.Intl && Intl.NumberFormat; })) need.push('modern JavaScript functions');
+  window.__ccMissing = need;
+  if (!need.length) return;
+  document.documentElement.setAttribute('data-too-old', '1');
+  var box = document.createElement('div');
+  box.className = 'browser-old';
+  box.id = 'browserOld';
+  var h = document.createElement('h2'); h.appendChild(document.createTextNode('This browser is too old for the dashboard'));
+  var p1 = document.createElement('p'); p1.appendChild(document.createTextNode('It is missing: ' + need.join(', ') + '. Nothing was loaded or changed.'));
+  var p2 = document.createElement('p'); p2.appendChild(document.createTextNode('Open this file in a current Chrome, Brave or Edge, or in Safari 15.4 or newer. On a Mac with macOS Monterey: Apple menu → System Preferences → Software Update installs the last Monterey update, which brings Safari 17.'));
+  var p3 = document.createElement('p'); var c = document.createElement('code'); c.appendChild(document.createTextNode(navigator.userAgent)); p3.appendChild(document.createTextNode('This browser: ')); p3.appendChild(c);
+  box.appendChild(h); box.appendChild(p1); box.appendChild(p2); box.appendChild(p3);
+  document.body.insertBefore(box, document.body.firstChild);
+})();
+</script>
 <div id="app" data-state="empty">
 
   <header class="topbar">

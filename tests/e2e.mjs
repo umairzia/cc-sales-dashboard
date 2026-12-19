@@ -48,7 +48,23 @@ page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text(
 page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + e.message));
 
 const url = pathToFileURL(html).href;
+// --old-browser: pretend <dialog> is missing (as in Safari before 15.4); the page must say so and stop.
+if (flag('--old-browser')) await page.addInitScript(() => { delete HTMLDialogElement.prototype.showModal; });
 await page.goto(url);
+if (flag('--old-browser')) {
+  const shown = await page.isVisible('#browserOld');
+  const appHidden = !(await page.isVisible('#app'));
+  const text = shown ? await page.textContent('#browserOld') : '';
+  if (!shown) fail('old-browser message not shown');
+  if (!appHidden) fail('dashboard still visible in a browser that is too old');
+  if (!/pop-up dialogs/.test(text)) fail('old-browser message does not name what is missing: ' + text);
+  if (consoleErrors.length) fail('console errors: ' + consoleErrors.join(' | '));
+  writeFileSync(resolve(out, name + '.json'), JSON.stringify({ oldBrowser: { shown, appHidden, text }, failures }, null, 2));
+  console.log((failures.length ? 'FAIL' : 'PASS') + '  ' + name + '  old-browser message' + (failures.length ? '\n      - ' + failures.join('\n      - ') : ''));
+  await browser.close();
+  process.exit(failures.length ? 1 : 0);
+}
+if ((await page.evaluate(() => (window.__ccMissing || ['check did not run']).length)) !== 0) fail('browser check reports missing features: ' + (await page.evaluate(() => (window.__ccMissing || []).join(', '))));
 if (!url.startsWith('file://')) fail('not loaded from file://');
 if ((await page.getAttribute('#app', 'data-state')) !== 'empty') fail('initial state is not the empty state');
 if (flag('--screenshot') && flag('--empty-shot')) await page.screenshot({ path: resolve(out, name + '-empty.png'), fullPage: true });
@@ -95,6 +111,8 @@ if (expectError) {
     if (yoyShown !== (result.summary.timeframe === 'multi')) fail('year-over-year card ' + (yoyShown ? 'shown' : 'hidden') + ' for a ' + result.summary.timeframe + ' export');
     const expNotice = opt('--expect-notice');
     if (expNotice && !(await page.textContent('#notices')).includes(expNotice)) fail('expected a notice containing "' + expNotice + '"');
+    const noNotice = opt('--expect-no-notice');
+    if (noNotice && (await page.textContent('#notices')).includes(noNotice)) fail('did not expect a notice containing "' + noNotice + '"');
     const tfNotice = await page.textContent('#notices');
     if (!/(This export|These \d+ exports) covers? \d+ days/.test(tfNotice)) fail('timeframe explanation missing from the notices');
 

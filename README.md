@@ -41,6 +41,33 @@ file that anyone on the team can open.
 
 To try it without real data, load [`sample-data/sample_transactions.csv`](sample-data/sample_transactions.csv).
 
+## Browsers and computers
+
+Desktop browsers only; nothing to install. Tested headless in Chromium (the engine
+of Chrome, Brave and Edge) from `file://`, offline.
+
+| Computer | Browser | Status |
+|---|---|---|
+| Windows 10 / 11 | Chrome, Brave, Edge (current) | supported, tested engine |
+| macOS Monterey 12.3+ / Ventura (incl. 2015 iMacs) | Safari 15.4 or newer | supported; Safari 16.2+ for every colour detail |
+| macOS Monterey / Ventura | Chrome or Brave | supported, while Google and Brave still update them for that macOS |
+| Any | Firefox 98+ | should work, not tested |
+
+The page needs `<dialog>` (Safari 15.4, Chrome 37), modern JavaScript
+(optional chaining: Safari 13.1, Chrome 80) and `Blob.arrayBuffer` (Safari 14,
+Chrome 76). A small check at the top of the page, written in old-style
+JavaScript, tests for these first; a browser that lacks one shows a plain
+"This browser is too old" message naming what's missing and how to update, instead
+of a half-working dashboard. Safari before 16.2 ignores `color-mix()`, so every
+such colour has a plain fallback; the frosted filter bar uses the `-webkit-`
+prefix Safari needed before version 18.
+
+Files saved from Excel are read whatever their encoding: UTF-8 (the processor's
+exports, Excel's "CSV UTF-8") or Windows-1252 (Excel's plain "CSV" on Windows), so
+a name such as "Café" still matches. Groups, notes and the theme are kept in
+each browser's own storage: Chrome, Brave and Safari on the same computer each
+need the groups and notes files loaded once.
+
 ## Privacy
 
 This tool handles real financial data for real customers, so privacy is built in,

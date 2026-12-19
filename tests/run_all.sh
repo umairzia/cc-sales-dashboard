@@ -28,11 +28,12 @@ if [ -n "$hits" ]; then echo "$hits"; fails=$((fails + 1)); else echo "PASS  0 e
 grep -q "connect-src 'none'" dashboard.html && echo "PASS  Content-Security-Policy blocks all network requests" || { echo "FAIL  CSP missing"; fails=$((fails + 1)); }
 
 step "Browser: synthetic 12-month sample (file://, offline, every control exercised, PDF)"
-run node tests/e2e.mjs sample-data/sample_transactions.csv --out "$OUT" --name sample --expect-unit month --expect-timeframe long --interact --pdf
+run node tests/e2e.mjs sample-data/sample_transactions.csv --out "$OUT" --name sample --expect-unit month --expect-timeframe long --interact --pdf --expect-notice "Only the export is loaded"
 run python3 tests/verify_metrics.py sample-data/sample_transactions.csv "$OUT/sample.json"
 run node tests/e2e.mjs sample-data/sample_transactions.csv --out "$OUT" --name sample_grouped --groups tests/fixtures/sample_customer_groups.csv
 run python3 tests/verify_metrics.py sample-data/sample_transactions.csv "$OUT/sample_grouped.json" --groups tests/fixtures/sample_customer_groups.csv
-run node tests/e2e.mjs sample-data/sample_transactions.csv --out "$OUT" --name sample_notes --groups tests/fixtures/sample_customer_groups.csv --notes tests/fixtures/sample_customer_notes.csv --interact
+run node tests/e2e.mjs sample-data/sample_transactions.csv --out "$OUT" --name sample_notes --groups tests/fixtures/sample_customer_groups.csv --notes tests/fixtures/sample_customer_notes.csv --interact --expect-no-notice "Only the export is loaded"
+run node tests/e2e.mjs sample-data/sample_transactions.csv --out "$OUT" --name old_browser --old-browser
 run python3 tests/verify_metrics.py sample-data/sample_transactions.csv "$OUT/sample_notes.json" --groups tests/fixtures/sample_customer_groups.csv --notes tests/fixtures/sample_customer_notes.csv
 
 step "Browser: several overlapping exports (two layouts) combine to the single file's figures"

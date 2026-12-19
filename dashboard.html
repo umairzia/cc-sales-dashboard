@@ -147,7 +147,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .drop-overlay {
   position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(2px);
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
 }
 .drop-overlay > div { border: 2px dashed var(--accent); border-radius: 16px; padding: 48px 64px; font-size: 20px; font-weight: 600; background: var(--surface); }
 
@@ -155,8 +155,8 @@ button, input, select { font: inherit; color: inherit; }
 .filters {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
-  padding: 10px 14px; margin: 0 -14px 14px; background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border);
+  padding: 10px 14px; margin: 0 -14px 14px; background: var(--bg); background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border);
 }
 .field { display: flex; flex-direction: column; gap: 3px; }
 .field label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
@@ -170,7 +170,7 @@ button, input, select { font: inherit; color: inherit; }
 .notices { display: grid; gap: 8px; margin-bottom: 14px; }
 .notice { display: flex; gap: 10px; align-items: flex-start; padding: 9px 14px; border-radius: 8px; font-size: 13px; border: 1px solid var(--border); background: var(--surface); }
 .notice .ico { font-weight: 700; flex: none; }
-.notice.warn { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 60%, transparent); }
+.notice.warn { background: var(--warn-bg); border-color: var(--warn); border-color: color-mix(in srgb, var(--warn) 60%, transparent); }
 .notice.warn .ico { color: var(--warn-text); }
 .notice.info .ico { color: var(--accent-ink); }
 
@@ -280,7 +280,7 @@ table.data tbody tr:hover { background: var(--surface-2); }
 .grp-section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 8px; display: flex; align-items: center; gap: 10px; }
 .grp-section h3 .btn { text-transform: none; letter-spacing: 0; }
 .grp-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: var(--bg); }
-.grp-card.suggested { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.grp-card.suggested { border-color: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .grp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .grp-row input[type=text], .grp-row input[type=search] { border: 1px solid var(--border-strong); background: var(--surface); border-radius: 7px; padding: 6px 9px; font-size: 13px; min-width: 260px; font-weight: 600; }
 .grp-row .spacer { flex: 1; }
@@ -311,8 +311,8 @@ table.data tbody tr:hover { background: var(--surface-2); }
 .note-row .tag { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 11.5px; }
 .why { color: var(--text-2); font-size: 12px; }
 .grp-pick .mut { color: var(--text-2); }
-.tag.grp { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-ink); cursor: help; }
-.tag.note { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--text); cursor: help; }
+.tag.grp { background: var(--surface-2); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-ink); cursor: help; }
+.tag.note { background: var(--warn-bg); background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--text); cursor: help; }
 
 /* --- Data quality --------------------------------------------------------------------------- */
 .dq { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 16px; }
@@ -404,6 +404,7 @@ table.data tbody tr:hover { background: var(--surface-2); }
 .x-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .x-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
   background: color-mix(in srgb, var(--chip, var(--accent)) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--chip, var(--accent)) 50%, transparent);
 }
 .x-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chip, var(--accent)); }
@@ -422,11 +423,18 @@ table.data.compact td.name { min-width: 150px; }
 .status-pill.ok { background: var(--good-bg); color: var(--good-text); }
 .status-pill.warn { background: var(--warn-bg); color: var(--warn-text); }
 .status-pill.bad { background: var(--bad-bg); color: var(--bad-text); }
-.status-pill.info { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent-ink); }
+.status-pill.info { background: var(--surface-2); background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent-ink); }
 .status-pill.mute { background: var(--surface-2); color: var(--text-2); }
 .cust-link { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--border-strong); cursor: pointer; }
 .cust-link:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: baseline; }
+
+/* --- Browser too old ------------------------------------------------------------------------------ */
+html[data-too-old] #app { display: none; }
+.browser-old { max-width: 760px; margin: 40px auto; padding: 20px 24px; border: 1px solid var(--bad); border-left-width: 5px; border-radius: var(--radius); background: var(--bad-bg); color: var(--text); font: 15px/1.5 var(--font); }
+.browser-old h2 { font-size: 18px; margin: 0 0 8px; color: var(--bad-text); }
+.browser-old p { margin: 6px 0; }
+.browser-old code { font-size: 13px; }
 
 /* --- Print ----------------------------------------------------------------------------------------
  * The app also toggles `.printing` + data-theme="light" around window.print()
@@ -474,6 +482,33 @@ body.printing .yoy-row { grid-template-columns: minmax(0, 1fr); }
 try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
 </head>
 <body>
+<noscript><div class="browser-old"><h2>JavaScript is switched off</h2><p>The dashboard runs entirely in your browser and needs JavaScript. Turn it on for this page (in Brave, the Shields icon; in Safari, Settings → Security) and reload.</p></div></noscript>
+<script>/* Syntax probe: an old browser fails to parse this line and leaves the flag unset. */
+window.__ccSyntaxOk = (function () { var a = { b: { c: 1 } }; return a?.b?.c ?? 0; })() === 1;</script>
+<script>
+/* Browser check, in old-style JavaScript so that it runs everywhere: if something
+ * the dashboard needs is missing, say so plainly instead of half-working. */
+(function () {
+  var need = [];
+  function has(test) { try { return !!test(); } catch (e) { return false; } }
+  if (!window.__ccSyntaxOk) need.push('modern JavaScript');
+  if (!has(function () { return window.HTMLDialogElement && HTMLDialogElement.prototype.showModal; })) need.push('pop-up dialogs');
+  if (!has(function () { return window.File && window.Blob && Blob.prototype.arrayBuffer && window.URL && URL.createObjectURL && window.TextDecoder; })) need.push('reading files from your computer');
+  if (!has(function () { return Object.fromEntries && Array.prototype.flat && window.Promise && window.Intl && Intl.NumberFormat; })) need.push('modern JavaScript functions');
+  window.__ccMissing = need;
+  if (!need.length) return;
+  document.documentElement.setAttribute('data-too-old', '1');
+  var box = document.createElement('div');
+  box.className = 'browser-old';
+  box.id = 'browserOld';
+  var h = document.createElement('h2'); h.appendChild(document.createTextNode('This browser is too old for the dashboard'));
+  var p1 = document.createElement('p'); p1.appendChild(document.createTextNode('It is missing: ' + need.join(', ') + '. Nothing was loaded or changed.'));
+  var p2 = document.createElement('p'); p2.appendChild(document.createTextNode('Open this file in a current Chrome, Brave or Edge, or in Safari 15.4 or newer. On a Mac with macOS Monterey: Apple menu → System Preferences → Software Update installs the last Monterey update, which brings Safari 17.'));
+  var p3 = document.createElement('p'); var c = document.createElement('code'); c.appendChild(document.createTextNode(navigator.userAgent)); p3.appendChild(document.createTextNode('This browser: ')); p3.appendChild(c);
+  box.appendChild(h); box.appendChild(p1); box.appendChild(p2); box.appendChild(p3);
+  document.body.insertBefore(box, document.body.firstChild);
+})();
+</script>
 <div id="app" data-state="empty">
 
   <header class="topbar">
@@ -1179,7 +1214,19 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
     return e;
   }
 
-  const api = { parseCSV, detectColumns, parseDate, DATE_FORMATS, parseCents, normaliseStatus, parseTransactions, COLUMNS, ONE_TIME, DAY_MS };
+  /**
+   * Bytes → text. UTF-8 when the bytes are valid UTF-8 (the processor's exports,
+   * Excel's "CSV UTF-8"); otherwise Windows-1252, which is what Excel on Windows
+   * writes for plain "CSV (Comma delimited)". Without this, "Café" saved from
+   * Excel would read as "Caf\uFFFD" and no longer match the export's name.
+   */
+  function decodeText(buffer) {
+    const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+    try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), encoding: 'UTF-8' }; }
+    catch (e) { return { text: new TextDecoder('windows-1252').decode(bytes), encoding: 'Windows-1252' }; }
+  }
+
+  const api = { parseCSV, detectColumns, parseDate, DATE_FORMATS, parseCents, normaliseStatus, parseTransactions, decodeText, COLUMNS, ONE_TIME, DAY_MS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CCParse = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3415,6 +3462,11 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
   // ---------------------------------------------------------------------------
   // Loading
   // ---------------------------------------------------------------------------
+  /** A file's text, decoded as UTF-8 or, for Excel's plain CSV on Windows, Windows-1252. */
+  async function readText(file) {
+    return P.decodeText(await file.arrayBuffer()).text;
+  }
+
   /** Load one or more exports. append = add them to the files already loaded. */
   async function loadFiles(fileList, append) {
     const list = Array.from(fileList || []).filter(Boolean);
@@ -3422,7 +3474,7 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
     const parsedFiles = [];
     for (const file of list) {
       let text;
-      try { text = await file.text(); }
+      try { text = await readText(file); }
       catch (e) { return failLoad(append, (list.length > 1 || append ? file.name + ': ' : '') + 'the file could not be opened by the browser.', String(e && e.message || e)); }
       try { parsedFiles.push(Object.assign(P.parseTransactions(text, { fileName: file.name }), { name: file.name, size: file.size })); }
       catch (e) { return failLoad(append, (list.length > 1 || append ? file.name + ': ' : '') + e.message, e.detail || ''); }
@@ -3545,8 +3597,9 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
   }
 
   function notice(kind, text, action) {
+    const actions = [].concat(action || []);
     return el('div', { class: 'notice ' + kind }, el('span', { class: 'ico', text: kind === 'warn' ? '⚠' : 'ℹ' }), el('span', null, text),
-      action ? el('button', { type: 'button', class: 'btn small', onclick: action.onclick }, action.label) : null);
+      ...actions.map((x) => el('button', { type: 'button', class: 'btn small', onclick: x.onclick }, x.label)));
   }
 
   /** One line explaining how this much history is analysed. */
@@ -3569,6 +3622,17 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
   function renderNotices(a) {
     const box = clear($('notices'));
     box.append(notice('info', timeframeText(a)));
+    // Only the export loaded: say what that means, and offer the two files.
+    const noGroups = !Object.keys(state.groups).length, noNotes = !Object.keys(state.notes).length;
+    const loadGroups = { label: 'Load groups file…', onclick: () => $('grpLoadInput').click() };
+    const loadNotes = { label: 'Load notes file…', onclick: () => $('noteLoadInput').click() };
+    if (noGroups && noNotes) {
+      box.append(notice('warn', 'Only the export is loaded: no customer groups and no customer notes in this browser. Revenue and every total are unaffected, but a customer with several cards counts once per card, and customers who stopped ordering appear under “Stopped paying by card” instead of Lost customers. Load the _FINAL groups and notes files once; this browser remembers them.', [loadGroups, loadNotes]));
+    } else if (noGroups) {
+      box.append(notice('warn', 'No customer groups in this browser: a customer with several cards counts once per card. Totals are unaffected. Load the _FINAL groups file once; this browser remembers it.', loadGroups));
+    } else if (noNotes) {
+      box.append(notice('warn', 'No customer notes in this browser: customers who stopped ordering appear under “Stopped paying by card”, and monthly, seasonal and sporadic customers are judged by their card payments alone. Totals are unaffected. Load the _FINAL notes file once; this browser remembers it.', loadNotes));
+    }
     if (a.notesApplied) {
       const cs = a.cardStop;
       const bits = [];
@@ -4490,7 +4554,7 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
       e.target.value = '';
       if (!f) return;
       try {
-        const mapping = G.fromCSV(await f.text(), P.parseCSV);
+        const mapping = G.fromCSV(await readText(f), P.parseCSV);
         Object.assign(state.groups, mapping);
         commitGroups('Loaded ' + plural(Object.keys(mapping).length, 'name') + ' from ' + f.name + '.');
       } catch (err) { $('grpNote').textContent = err.message; }
@@ -4611,7 +4675,7 @@ try { if (localStorage.getItem('ccdash.theme.v1') === 'dark') document.documentE
       e.target.value = '';
       if (!f) return;
       try {
-        const { byKey, count, interpreted, ignored } = N.fromCSV(await f.text(), P.parseCSV);
+        const { byKey, count, interpreted, ignored } = N.fromCSV(await readText(f), P.parseCSV);
         Object.assign(state.notes, byKey);
         state.notesReport = { file: f.name, count, interpreted, ignored };
         commitNotes('Loaded ' + plural(count, 'note') + ' from ' + f.name + '.' + (interpreted.length ? ' ' + plural(interpreted.length, 'value') + ' read as you meant them' : '') + (ignored.length ? (interpreted.length ? ',' : '') + ' ' + plural(ignored.length, 'value') + ' skipped' : '') + (interpreted.length || ignored.length ? ': see “How your file was read”.' : ''));

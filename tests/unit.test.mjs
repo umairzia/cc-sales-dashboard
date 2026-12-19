@@ -503,3 +503,18 @@ test('notes files are read as clearly meant: typos, values in the wrong column, 
   const lostRows = rows.concat([{ day: d('20/01/2026'), second: 999, line: 999, customer: 'F', oneTime: false, cents: 100, card: 'VISA', status: 'Batched' }]).sort((x, y) => x.day - y.day || x.second - y.second);
   assert.equal(M.isoDate(M.analyse(lostRows, { notes: k }).cardStop.lost.find((x) => x.name === 'F').paidAfter), '2026-01-20');
 });
+
+test('files saved by Excel on Windows (Windows-1252) read the same as UTF-8 ones', () => {
+  const body = (e) => [...'Customer Number,Cardholder (manual charges),Group As\n"Cobalt Caf'].map((c) => c.charCodeAt(0)).concat(e, [...'","","Cobalt Group"\n'].map((c) => c.charCodeAt(0)));
+  const utf8 = Uint8Array.from(body([0xc3, 0xa9]));      // é in UTF-8
+  const cp1252 = Uint8Array.from(body([0xe9]));          // é as Excel's plain "CSV" writes it on Windows
+  const a = P.decodeText(utf8), b = P.decodeText(cp1252);
+  assert.deepEqual([a.encoding, b.encoding], ['UTF-8', 'Windows-1252']);
+  assert.equal(a.text, b.text);
+  // Groups match export names exactly, so the accent must survive.
+  assert.deepEqual(G.fromCSV(b.text, P.parseCSV), { 'Cobalt Café': 'Cobalt Group' });
+  // Decoding as UTF-8 regardless would have broken the match.
+  assert.equal(Object.keys(G.fromCSV(new TextDecoder('utf-8').decode(cp1252), P.parseCSV))[0] === 'Cobalt Café', false);
+  // A UTF-8 byte-order mark (Excel's "CSV UTF-8") is fine too.
+  assert.equal(P.decodeText(Uint8Array.from([0xef, 0xbb, 0xbf, ...utf8])).encoding, 'UTF-8');
+});

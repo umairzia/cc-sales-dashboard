@@ -169,6 +169,11 @@
   // ---------------------------------------------------------------------------
   // Loading
   // ---------------------------------------------------------------------------
+  /** A file's text, decoded as UTF-8 or, for Excel's plain CSV on Windows, Windows-1252. */
+  async function readText(file) {
+    return P.decodeText(await file.arrayBuffer()).text;
+  }
+
   /** Load one or more exports. append = add them to the files already loaded. */
   async function loadFiles(fileList, append) {
     const list = Array.from(fileList || []).filter(Boolean);
@@ -176,7 +181,7 @@
     const parsedFiles = [];
     for (const file of list) {
       let text;
-      try { text = await file.text(); }
+      try { text = await readText(file); }
       catch (e) { return failLoad(append, (list.length > 1 || append ? file.name + ': ' : '') + 'the file could not be opened by the browser.', String(e && e.message || e)); }
       try { parsedFiles.push(Object.assign(P.parseTransactions(text, { fileName: file.name }), { name: file.name, size: file.size })); }
       catch (e) { return failLoad(append, (list.length > 1 || append ? file.name + ': ' : '') + e.message, e.detail || ''); }
@@ -299,8 +304,9 @@
   }
 
   function notice(kind, text, action) {
+    const actions = [].concat(action || []);
     return el('div', { class: 'notice ' + kind }, el('span', { class: 'ico', text: kind === 'warn' ? '⚠' : 'ℹ' }), el('span', null, text),
-      action ? el('button', { type: 'button', class: 'btn small', onclick: action.onclick }, action.label) : null);
+      ...actions.map((x) => el('button', { type: 'button', class: 'btn small', onclick: x.onclick }, x.label)));
   }
 
   /** One line explaining how this much history is analysed. */
@@ -323,6 +329,17 @@
   function renderNotices(a) {
     const box = clear($('notices'));
     box.append(notice('info', timeframeText(a)));
+    // Only the export loaded: say what that means, and offer the two files.
+    const noGroups = !Object.keys(state.groups).length, noNotes = !Object.keys(state.notes).length;
+    const loadGroups = { label: 'Load groups file…', onclick: () => $('grpLoadInput').click() };
+    const loadNotes = { label: 'Load notes file…', onclick: () => $('noteLoadInput').click() };
+    if (noGroups && noNotes) {
+      box.append(notice('warn', 'Only the export is loaded: no customer groups and no customer notes in this browser. Revenue and every total are unaffected, but a customer with several cards counts once per card, and customers who stopped ordering appear under “Stopped paying by card” instead of Lost customers. Load the _FINAL groups and notes files once; this browser remembers them.', [loadGroups, loadNotes]));
+    } else if (noGroups) {
+      box.append(notice('warn', 'No customer groups in this browser: a customer with several cards counts once per card. Totals are unaffected. Load the _FINAL groups file once; this browser remembers it.', loadGroups));
+    } else if (noNotes) {
+      box.append(notice('warn', 'No customer notes in this browser: customers who stopped ordering appear under “Stopped paying by card”, and monthly, seasonal and sporadic customers are judged by their card payments alone. Totals are unaffected. Load the _FINAL notes file once; this browser remembers it.', loadNotes));
+    }
     if (a.notesApplied) {
       const cs = a.cardStop;
       const bits = [];
@@ -1244,7 +1261,7 @@
       e.target.value = '';
       if (!f) return;
       try {
-        const mapping = G.fromCSV(await f.text(), P.parseCSV);
+        const mapping = G.fromCSV(await readText(f), P.parseCSV);
         Object.assign(state.groups, mapping);
         commitGroups('Loaded ' + plural(Object.keys(mapping).length, 'name') + ' from ' + f.name + '.');
       } catch (err) { $('grpNote').textContent = err.message; }
@@ -1365,7 +1382,7 @@
       e.target.value = '';
       if (!f) return;
       try {
-        const { byKey, count, interpreted, ignored } = N.fromCSV(await f.text(), P.parseCSV);
+        const { byKey, count, interpreted, ignored } = N.fromCSV(await readText(f), P.parseCSV);
         Object.assign(state.notes, byKey);
         state.notesReport = { file: f.name, count, interpreted, ignored };
         commitNotes('Loaded ' + plural(count, 'note') + ' from ' + f.name + '.' + (interpreted.length ? ' ' + plural(interpreted.length, 'value') + ' read as you meant them' : '') + (ignored.length ? (interpreted.length ? ',' : '') + ' ' + plural(ignored.length, 'value') + ' skipped' : '') + (interpreted.length || ignored.length ? ': see “How your file was read”.' : ''));

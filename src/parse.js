@@ -282,7 +282,19 @@
     return e;
   }
 
-  const api = { parseCSV, detectColumns, parseDate, DATE_FORMATS, parseCents, normaliseStatus, parseTransactions, COLUMNS, ONE_TIME, DAY_MS };
+  /**
+   * Bytes → text. UTF-8 when the bytes are valid UTF-8 (the processor's exports,
+   * Excel's "CSV UTF-8"); otherwise Windows-1252, which is what Excel on Windows
+   * writes for plain "CSV (Comma delimited)". Without this, "Café" saved from
+   * Excel would read as "Caf\uFFFD" and no longer match the export's name.
+   */
+  function decodeText(buffer) {
+    const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+    try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), encoding: 'UTF-8' }; }
+    catch (e) { return { text: new TextDecoder('windows-1252').decode(bytes), encoding: 'Windows-1252' }; }
+  }
+
+  const api = { parseCSV, detectColumns, parseDate, DATE_FORMATS, parseCents, normaliseStatus, parseTransactions, decodeText, COLUMNS, ONE_TIME, DAY_MS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CCParse = api;
 })(typeof window !== 'undefined' ? window : globalThis);

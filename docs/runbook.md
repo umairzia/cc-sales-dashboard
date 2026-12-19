@@ -91,6 +91,40 @@ files. The dashboard combines them:
 7. **Print / PDF** gives a one-click report for the week (of whichever tab is
    open). The **Light / Dark** switch top right changes the screen theme only.
 
+## Which computers
+
+- **Windows 10 / 11:** Chrome or Brave (or Edge). Double-click
+  `dashboard_vN.html`; if it opens in another program, right-click → Open with →
+  Chrome or Brave.
+- **Mac (macOS Monterey or Ventura, including the 2015 iMacs):** Safari 15.4 or
+  newer, or Chrome / Brave. On Monterey, install the last Monterey update
+  (Apple menu → System Preferences → Software Update): it brings Safari 17.
+- If a browser is too old, the page says "This browser is too old" and names what
+  is missing, instead of loading.
+- Each browser keeps its own copy of the groups and notes: load the `_FINAL`
+  files once in each browser on each computer.
+- Editing notes in Excel: either "CSV UTF-8" or plain "CSV" works.
+
+## If someone loads only the export
+
+Everything still works and every money figure is the same, because groups and
+notes never change revenue, transactions, refunds, success rates or the charts of
+revenue. They change how customers are counted and classified:
+
+- **Without groups**, each card name counts as its own customer: "Fig Deli",
+  "Fig Deli OTO" and "Fig Deli 4242" count as three, a restaurant paid for under its
+  parent company's card counts separately, manual charges keyed in under a
+  cardholder's name stay in the one-time aggregate, and a customer who switches
+  cards looks like one customer who stopped paying by card and another who started.
+  The dashboard suggests the obvious groups, but doesn't apply them.
+- **Without notes**, the export alone decides: customers who stopped ordering
+  appear under "Stopped paying by card" (presumed switched) instead of Lost
+  customers; customers who now pay by EFT only appear there after 60 days;
+  monthly, 21-day, seasonal and sporadic customers are judged on their card
+  payments, so they can show as overdue or in Needs attention.
+- A warning at the top says so, with **Load groups file…** and **Load notes
+  file…** buttons. Load the `_FINAL` files once; that browser remembers them.
+
 ## Reading the top of the page
 
 The blue notice under the filters says, in one sentence, how this much history
